@@ -396,11 +396,11 @@ legend { padding: 0; margin-bottom: 8px; font-size: .85rem; font-weight: 700; co
       options: [
         { label: 'COSS', price: 5000, color: '#2F4699' },
         { label: 'MOSS', price: 5000, color: '#1F66B9' },
-        { label: '도서관', price: 5000, color: '#F15A24' }
+        { label: '도서관', price: 5000, color: '#F15A24', img: 'assets/LIB.png' }
       ]
     },
     {
-      id: 'glow', art: 'glow', badge: 'NEW', tile: 'linear-gradient(160deg,#1B2B66,#2F4699)', img: '',
+      id: 'glow', art: 'glow', badge: 'NEW', tile: 'linear-gradient(160deg,#1B2B66,#2F4699)', img: 'assets/britg.png',
       name: 'RE:ON X 국립창원대 LED응원봉',
       desc: '어둠 속에서도 선명하게, 응원과 이벤트의 분위기를 밝혀 줍니다.',
       optionLabel: '구성',
@@ -416,13 +416,13 @@ legend { padding: 0; margin-bottom: 8px; font-size: .85rem; font-weight: 700; co
       desc: 'RE:ON의 마스코트 하우리와 국립창원대가 만났습니다!',
       optionLabel: '종류',
       options: [
-        { label: '하우리 떡메모지', price: 3000, variant: 'memo', color: '#F15A24' },
+        { label: '하우리 떡메모지', price: 3000, variant: 'memo', color: '#F15A24', img: 'assets/memo.png' },
         { label: '하우리 캐릭터 볼펜', price: 3500, variant: 'pen', color: '#2F4699' },
         { label: '하우리 대학생활 길라잡이 노트', price: 5000, variant: 'note', color: '#1F66B9' }
       ]
     },
     {
-      id: 'set', art: 'box', badge: '세트', tile: '#E8F0FB', img: '',
+      id: 'set', art: 'box', badge: '세트', tile: '#E8F0FB', img: 'assets/welcome.png',
       name: 'RE:ON X 국립창원대 굿즈 세트',
       desc: '구성: 키캡 클리커, CWNU응원봉, 학교생활 길라잡이 노트, 떡메모지',
       optionLabel: '포장',
@@ -499,7 +499,7 @@ legend { padding: 0; margin-bottom: 8px; font-size: .85rem; font-weight: 700; co
     const p = byId(card.dataset.pid), oi = cardOpt(card), q = cardQty(card), opt = p.options[oi];
     $('[data-price]', card).textContent = won(opt.price);
     $('[data-line]', card).textContent = won(opt.price * q);
-    if (redrawArt && (opt.color || opt.variant || opt.img || p.img)) {
+    if (redrawArt) {
       $('[data-art]', card).innerHTML = artHTML(p, oi);
     }
   }
